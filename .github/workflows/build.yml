@@ -59,8 +59,11 @@ jobs:
               zf.extractall("/tmp/neuro-source")
           PY
 
+          cp .github/workflows/build.yml /tmp/neuro-bootstrap-build.yml
           cp -a /tmp/neuro-source/NEURO/. .
+          cp /tmp/neuro-bootstrap-build.yml .github/workflows/build.yml
           rm -rf .neuro-archive-parts .neuro-archive-tail
+          rm -f .build-trigger
           test -f app/src/main/cpp/native-lib.cpp
           test -f app/src/main/java/com/neuro/local/NeuroApp.kt
           test -f .github/workflows/build.yml
