@@ -84,15 +84,20 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK, NDK and CMake
+      - name: Set up Android SDK command-line tools
         uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-36
-            build-tools;36.0.0
-            cmake;3.31.6
-            ndk;30.0.16248370
+
+      - name: Install Android SDK, NDK and CMake packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager --install \
+            "platform-tools" \
+            "platforms;android-36" \
+            "build-tools;36.0.0" \
+            "cmake;3.31.6" \
+            "ndk;30.0.16248370"
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
